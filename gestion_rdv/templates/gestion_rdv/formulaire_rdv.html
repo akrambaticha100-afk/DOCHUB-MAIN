@@ -1,0 +1,36 @@
+{% extends 'gestion_rdv/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow border-0">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Prendre RDV avec le Dr. {{ medecin.user.last_name }}</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="date" class="form-label fw-bold">Date du rendez-vous</label>
+                        <input type="date" class="form-control" id="date" name="date" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="heure" class="form-label fw-bold">Heure</label>
+                        <input type="time" class="form-control" id="heure" name="heure" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="motif" class="form-label fw-bold">Motif de la consultation (Optionnel)</label>
+                        <textarea class="form-control" id="motif" name="motif" rows="3" placeholder="Ex: Douleur au dos..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Confirmer la réservation</button>
+                    <a href="{% url 'liste_medecins' %}" class="btn btn-link text-center d-block mt-3 text-muted">Annuler et retourner à la liste</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

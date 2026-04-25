@@ -1,0 +1,27 @@
+{% extends 'gestion_rdv/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 mt-4">
+    <h2 class="text-primary fw-bold">Nos Médecins Spécialistes</h2>
+</div>
+
+<div class="row">
+    {% for medecin in medecins %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title text-dark fw-bold">Dr. {{ medecin.user.last_name }} {{ medecin.user.first_name }}</h5>
+                <h6 class="card-subtitle mb-3 text-muted">{{ medecin.specialite.nom }}</h6>
+                <p class="card-text">📞 {{ medecin.telephone }}</p>
+                <a href="{% url 'reserver_rdv' medecin.id %}" class="btn btn-outline-primary w-100 fw-bold">Prendre Rendez-vous</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center text-muted mt-5">
+        <h4>Aucun médecin n'est disponible pour le moment.</h4>
+        <p>Veuillez utiliser l'interface administrateur pour en ajouter.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
